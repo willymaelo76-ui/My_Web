@@ -1,0 +1,485 @@
+
+
+/* 
+   1. ROOT VARIABLES
+*/
+
+:root {
+    color-scheme: light;
+
+    --bg: #F3F6FB;
+    --text: #0E1A3A;
+    --blue: #1F3FD1;
+    --line: #452364;
+    --navy: #0E1A3A;
+    --white: #FFFFFF;
+    --gold: #FFC933;
+
+    --card-bg: #FFFFFF;
+    --muted: #64718A;
+}
+
+
+/* 
+   2. DARK MODE
+*/
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+
+        --bg: #0A1026;
+        --text: #E8EDFB;
+        --line: #7D95FF;
+        --navy: #050919;
+
+        --card-bg: #111B38;
+        --muted: #AAB6D0;
+    }
+}
+
+
+/* 
+   3. GENERAL RESET
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Figtree", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* 
+   4. TYPOGRAPHY
+ */
+
+h1,
+h2,
+h3 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    line-height: 1.1;
+    margin: 0 0 16px;
+}
+
+h1 {
+    font-size: clamp(48px, 7vw, 90px);
+    line-height: 1;
+}
+
+h2 {
+    font-size: clamp(32px, 5vw, 48px);
+}
+
+h3 {
+    font-size: 22px;
+}
+
+p {
+    margin-top: 0;
+}
+
+
+/*
+   5. MAIN CONTAINER
+ */
+
+.wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+
+/*
+   6. HERO SECTION
+*/
+
+.hero {
+    background: var(--blue);
+    color: var(--white);
+}
+
+
+/* Navigation */
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-weight: 600;
+}
+
+nav.wrap {
+    padding-top: 24px;
+    padding-bottom: 24px;
+}
+
+nav > a {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+nav div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+}
+
+nav div a {
+    font-size: 15px;
+    transition: opacity 0.2s ease;
+}
+
+nav div a:hover {
+    opacity: 0.7;
+}
+
+
+/* Hero layout */
+
+header.wrap {
+    padding-top: 72px;
+    padding-bottom: 96px;
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-text {
+    flex: 1 1 45%;
+    min-width: 0;
+}
+
+.hero-text p {
+    max-width: 560px;
+    font-size: 20px;
+    margin: 24px 0 32px;
+}
+
+.intro {
+    font-weight: 600;
+    letter-spacing: 2px;
+    font-size: 14px !important;
+}
+
+
+/* Hero portrait image */
+
+.hero-image {
+    flex: 0 0 350px;
+    width: 350px;
+    max-width: 100%;
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 15px;
+}
+
+
+/* 
+   7. BUTTONS
+*/
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    margin: 0 12px 12px 0;
+
+    font-weight: 600;
+
+    border: 2px solid var(--white);
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.btn:hover {
+    text-decoration: none;
+    opacity: 0.85;
+}
+
+.btn.gold {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #0E1A3A;
+}
+
+
+/* 
+   8. MAIN SECTIONS
+*/
+
+section.wrap {
+    padding-top: 72px;
+    padding-bottom: 24px;
+}
+
+section {
+    scroll-margin-top: 25px;
+}
+
+.section-intro {
+    max-width: 650px;
+    margin-bottom: 32px;
+    font-size: 18px;
+    color: var(--muted);
+}
+
+
+/* 
+   9. GRID LAYOUT
+*/
+
+.grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+
+    gap: 32px;
+}
+
+.grid > div {
+    background: var(--card-bg);
+    border-top: 3px solid var(--line);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.grid h3 {
+    margin-bottom: 12px;
+}
+
+.grid p {
+    margin-bottom: 0;
+}
+
+
+/*
+   10. PROJECT CARDS
+*/
+
+.project-card {
+    padding-bottom: 20px;
+    overflow: hidden;
+}
+
+.project-card img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.project-card h3 {
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    font-size: 15px;
+}
+
+.project-category {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    margin-top: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+    .project-category {
+        color: #A8B8FF;
+    }
+}
+
+
+/* 
+   11. ABOUT AND TECH NOTES
+*/
+
+#about p,
+#notes p {
+    max-width: 750px;
+    font-size: 17px;
+}
+
+
+/* 
+   12. FOOTER
+*/
+
+footer {
+    background: var(--navy);
+    color: var(--white);
+    margin-top: 72px;
+    padding: 64px 0;
+}
+
+footer h2 {
+    margin-bottom: 20px;
+}
+
+footer p {
+    max-width: 600px;
+}
+
+footer a {
+    color: var(--gold);
+}
+
+footer .wrap > a {
+    margin-right: 12px;
+}
+
+.copyright {
+    margin-top: 32px;
+    font-size: 14px;
+    color: #B8C3DA;
+}
+
+
+/* 
+   13. TABLET RESPONSIVENESS
+*/
+
+@media (max-width: 768px) {
+
+    .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .hero-text,
+    .hero-image {
+        width: 100%;
+    }
+
+    .hero-image {
+        max-width: 350px;
+        flex: none;
+    }
+
+    .hero-image img {
+        height: 400px;
+    }
+
+    .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    nav {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav div {
+        justify-content: center;
+        gap: 16px;
+    }
+
+    header.wrap {
+        padding-top: 48px;
+        padding-bottom: 64px;
+    }
+}
+
+
+/*
+14. SMALL PHONE RESPONSIVENESS
+ */
+
+@media (max-width: 480px) {
+
+    .wrap {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+
+    .hero-text p {
+        font-size: 17px;
+    }
+
+    .hero-image {
+        max-width: 300px;
+    }
+
+    .hero-image img {
+        height: 380px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    nav div {
+        gap: 12px;
+    }
+
+    nav div a {
+        font-size: 14px;
+    }
+
+    footer {
+        padding: 48px 0;
+    }
+}
